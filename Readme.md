@@ -27,26 +27,6 @@
 
 * **Сопоставление данных:** события из лога Suricata группируются по адресу источника (`src_ip`), проверяются в VirusTotal (для внешних IP), а выявленное ПО (`detect_software`) сопоставляется с уязвимостями и оценками CVSS через Vulners (`_evaluate_software_list`).
 
-* **Формула оценки риска (`calculate_risk_score`):**
-
-  $$
-  S_{\text{raw}} = w_{\text{cvss}} \cdot \min\!\left(\max\!\left(\frac{\text{cvss}}{10.0},\, 0.0\right),\, 1.0\right) + w_{\text{vt}} \cdot \min\!\left(\max\!\left(\frac{\text{vt\_malicious}}{10.0},\, 0.0\right),\, 1.0\right) + w_{\text{freq}} \cdot \min\!\left(\max\!\left(\frac{\text{event\_count}}{\max(\text{max\_events},\, 1.0)},\, 0.0\right),\, 1.0\right)
-  $$
-
-  $$
-  \text{risk\_score} = \text{round}\!\left(\min(\max(S_{\text{raw}},\, 0.0),\, 10.0),\, 2\right)
-  $$
-
-  где по умолчанию:
-
-  * $w_{\text{cvss}} = 4.0$ (`cvss_weight`), $w_{\text{vt}} = 3.0$ (`vt_weight`), $w_{\text{freq}} = 3.0$ (`freq_weight`);
-
-  * $\text{cvss}$ — максимальный балл CVSS по обнаруженному ПО источника;
-
-  * $\text{vt\_malicious}$ — число детектов вредоносной активности по IP в VirusTotal;
-
-  * $\text{event\_count}$ — число событий от данного `src_ip` в логе, а $\text{max\_events}$ — максимальное число событий среди всех IP в текущем прогоне.
-
 * **Уровни риска (`classify_risk_level`):**
 
   * `критический` — при $\text{risk\_score} \ge 8.0$;
