@@ -1,0 +1,17 @@
+{
+  "log_path": "data/eve_simple.json",
+  "report_format": "json",
+  "output_dir": "reports",
+  "cvss_threshold": 7.0,
+  "vt_malicious_threshold": 3,
+  "use_mock_apis": false,
+  "vt_request_delay_sec": 16.0,
+  "max_vt_lookups": 500,
+  "vt_cache_path": "reports/vt_cache.json",
+  "request_timeout": 10,
+  "risk_weights": {
+    "cvss_weight": 4.0,
+    "vt_weight": 3.0,
+    "freq_weight": 3.0
+  }
+}
